@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf7f1">
+<title>Bread Jam Productions — Brand Films & AI-Augmented Production</title>
+<meta name="description" content="Bread Jam Productions — India's premium AI-augmented brand film studio. Delhi & Mumbai.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script>
+// Defined here (not js/script.js, which loads at the end of body) because an
+// <img>'s error event can fire while the parser is still working through the
+// rest of the page — inline onerror="logoFallback(this)" attributes need the
+// function to exist immediately, not after the whole document loads.
+function logoFallback(img){
+  img.style.display = 'none';
+  var span = img.nextElementSibling;
+  if(span) span.style.display = 'inline';
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand" onclick="goTo('home')">
+      <div class="nav-mark">BJ<br>.PR</div>
+      <a class="nav-logo">Bread Jam <em>Productions</em></a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-links" id="nav-links">
+        <a id="nav-home" class="active" onclick="goTo('home')">Home</a>
+        <a id="nav-work" onclick="goTo('work')">Work</a>
+        <a id="nav-services" onclick="goTo('services')">Services</a>
+        <a id="nav-about" onclick="goTo('about')">About</a>
+        <a id="nav-contact" onclick="goTo('contact')">Contact</a>
+      </div>
+      <a class="nav-cta" onclick="goTo('contact')">Get in Touch</a>
+      <div class="nav-ham" onclick="toggleNav()"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ════════════════════════════════
+     HOME
+════════════════════════════════ -->
+<div id="home" class="screen active">
+<div class="page">
+
+  <section class="hero">
+    <div class="eyebrow a1">Delhi &amp; Mumbai — Est. 2013</div>
+    <div class="hero-word-wrap a2">
+      <span class="hero-word" id="hero-word" data-words="Films.,Craft.,Speed.,Stories.">Films.</span>
+    </div>
+    <div class="hero-tagline a3">We lead with craft. We scale with AI.</div>
+    <p class="hero-sub a3">India's premium AI-augmented production studio. TVCs, brand films and AI creative content for India's biggest brands — delivered in under 10 days.</p>
+    <div class="year-badge a3">10 years of craft · AI speed</div>
+    <!-- <div class="hero-ctas a4">
+      <button class="btn btn-gold" onclick="goTo('work')">View Our Work</button>
+      <button class="btn btn-outline" onclick="goTo('contact')">Start a Project</button>
+    </div> -->
+  </section>
+
+  <section class="reel-section">
+    <div class="hero-slider-block">
+      <div class="hero-slider-rotate">
+      <div class="hero-slider-inner">
+        <div class="hero-image-block"><img class="hero-poster" data-vimeo="785412183" alt="Nexa Grand Vitara"><div class="hero-video-frame"><iframe class="hero-video" data-src="https://player.vimeo.com/video/785412183?autoplay=1&loop=1&muted=1&background=1&controls=0" allow="autoplay" title="Nexa Grand Vitara"></iframe></div><div class="hero-image-mask"></div></div>
+        <div class="hero-image-block"><img class="hero-poster" data-vimeo="852274819" alt="Maruti Brezza S-CNG"><div class="hero-video-frame"><iframe class="hero-video" data-src="https://player.vimeo.com/video/852274819?autoplay=1&loop=1&muted=1&background=1&controls=0" allow="autoplay" title="Maruti Brezza S-CNG"></iframe></div><div class="hero-image-mask"></div></div>
+        <div class="hero-image-block"><img class="hero-poster" data-vimeo="783873978" alt="Ageas Federal ft. Sachin Tendulkar"><div class="hero-video-frame"><iframe class="hero-video" data-src="https://player.vimeo.com/video/783873978?autoplay=1&loop=1&muted=1&background=1&controls=0" allow="autoplay" title="Ageas Federal ft. Sachin Tendulkar"></iframe></div><div class="hero-image-mask"></div></div>
+        <div class="hero-image-block"><img class="hero-poster" data-vimeo="722880360" alt="Dabur Herb'l"><div class="hero-video-frame"><iframe class="hero-video" data-src="https://player.vimeo.com/video/722880360?autoplay=1&loop=1&muted=1&background=1&controls=0" allow="autoplay" title="Dabur Herb'l"></iframe></div><div class="hero-image-mask"></div></div>
+        <div class="hero-image-block"><img class="hero-poster" data-vimeo="671144552" alt="Mahindra Lifespaces"><div class="hero-video-frame"><iframe class="hero-video" data-src="https://player.vimeo.com/video/671144552?autoplay=1&loop=1&muted=1&background=1&controls=0" allow="autoplay" title="Mahindra Lifespaces"></iframe></div><div class="hero-image-mask"></div></div>
+        <div class="hero-image-block"><img class="hero-poster" data-vimeo="490713539" alt="Noise Brand Film"><div class="hero-video-frame"><iframe class="hero-video" data-src="https://player.vimeo.com/video/490713539?autoplay=1&loop=1&muted=1&background=1&controls=0" allow="autoplay" title="Noise Brand Film"></iframe></div><div class="hero-image-mask"></div></div>
+        <div class="hero-image-block"><img class="hero-poster" data-vimeo="766998299" alt="Bajaj Allianz"><div class="hero-video-frame"><iframe class="hero-video" data-src="https://player.vimeo.com/video/766998299?autoplay=1&loop=1&muted=1&background=1&controls=0" allow="autoplay" title="Bajaj Allianz"></iframe></div><div class="hero-image-mask"></div></div>
+        <div class="hero-image-block"><img class="hero-poster" data-vimeo="872825432" alt="Maruti HUD"><div class="hero-video-frame"><iframe class="hero-video" data-src="https://player.vimeo.com/video/872825432?autoplay=1&loop=1&muted=1&background=1&controls=0" allow="autoplay" title="Maruti HUD"></iframe></div><div class="hero-image-mask"></div></div>
+      </div>
+      
+      </div>
+    </div>
+  </section>
+
+  <div class="intro-wrapper" id="introWrapper">
+    <div class="intro-stage" id="introStage">
+      <div class="animation-square" id="animationSquare"></div>
+      <div class="intro-text" id="introText">
+        <div class="impact-tag">The Bread Jam difference</div>
+        <h2>15+ YEARS,
+          ONE OBSESSION</h2>
+        <div class="impact-inner">
+          <p>Great brand films are made by people who <em>obsess over craft</em> — and use every available advantage to serve that craft better. Since 2013, we've told stories across automobile, lifestyle, portrait and conceptual work out of Delhi and Mumbai, blending traditional craft with AI-augmented production to deliver in under 10 days without compromising what a film should feel like. We work directly with brands and as full production or white-label partners for agencies, across brand films, TVCs, AI creative content and casting. Every brief is personal. Every film is built to perform.</p>
+          <button class="impact-cta" onclick="goTo('work')">See Our<br>Work</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section style="padding:6rem 0;border-bottom:0.5px solid rgba(26,23,18,0.08)">
+    <div class="section-rule"><h2>Brands we've built for</h2></div>
+    <div class="clients-grid">
+      <div class="marquee-track">
+      <div class="c-item"><img src="assets/logos/maruti-suzuki.png" alt="Maruti Suzuki" onerror="logoFallback(this)"><span class="c-item-text">Maruti Suzuki</span></div><div class="c-item"><img src="assets/logos/nexa.png" alt="Nexa" onerror="logoFallback(this)"><span class="c-item-text">Nexa</span></div><div class="c-item"><img src="assets/logos/bmw-india.png" alt="BMW India" onerror="logoFallback(this)"><span class="c-item-text">BMW India</span></div><div class="c-item"><img src="assets/logos/royal-enfield.png" alt="Royal Enfield" onerror="logoFallback(this)"><span class="c-item-text">Royal Enfield</span></div>
+      <div class="c-item"><img src="assets/logos/nestle.jpeg" alt="Nestlé" onerror="logoFallback(this)"><span class="c-item-text">Nestlé</span></div><div class="c-item"><img src="assets/logos/dabur.png" alt="Dabur" onerror="logoFallback(this)"><span class="c-item-text">Dabur</span></div><div class="c-item"><img src="assets/logos/parachute.jpeg" alt="Parachute" onerror="logoFallback(this)"><span class="c-item-text">Parachute</span></div><div class="c-item"><img src="assets/logos/oriflame.jpeg" alt="Oriflame" onerror="logoFallback(this)"><span class="c-item-text">Oriflame</span></div>
+      <div class="c-item"><img src="assets/logos/ageas-federal.avif" alt="Ageas Federal" onerror="logoFallback(this)"><span class="c-item-text">Ageas Federal</span></div><div class="c-item"><img src="assets/logos/bajaj-allianz.jpeg" alt="Bajaj Allianz" onerror="logoFallback(this)"><span class="c-item-text">Bajaj Allianz</span></div><div class="c-item"><img src="assets/logos/idbi-federal.jpeg" alt="IDBI Federal" onerror="logoFallback(this)"><span class="c-item-text">IDBI Federal</span></div><div class="c-item"><img src="assets/logos/abbott.jpeg" alt="Abbott" onerror="logoFallback(this)"><span class="c-item-text">Abbott</span></div>
+      <div class="c-item"><img src="assets/logos/noise.jpeg" alt="Noise" onerror="logoFallback(this)"><span class="c-item-text">Noise</span></div><div class="c-item"><img src="assets/logos/mahindra.jpeg" alt="Mahindra" onerror="logoFallback(this)"><span class="c-item-text">Mahindra</span></div><div class="c-item"><img src="assets/logos/airtel.jpeg" alt="Airtel" onerror="logoFallback(this)"><span class="c-item-text">Airtel</span></div><div class="c-item"><img src="assets/logos/raymond.jpeg" alt="Raymond" onerror="logoFallback(this)"><span class="c-item-text">Raymond</span></div>
+      <div class="c-item"><img src="assets/logos/byjus.jpeg" alt="Byju's" onerror="logoFallback(this)"><span class="c-item-text">Byju's</span></div><div class="c-item"><img src="assets/logos/cipla.png" alt="Cipla" onerror="logoFallback(this)"><span class="c-item-text">Cipla</span></div><div class="c-item"><img src="assets/logos/kia.png" alt="KIA" onerror="logoFallback(this)"><span class="c-item-text">KIA</span></div><div class="c-item"><img src="assets/logos/carlsberg.jpeg" alt="Carlsberg" onerror="logoFallback(this)"><span class="c-item-text">Carlsberg</span></div>
+      <div class="c-item"><img src="assets/logos/vi.jpeg" alt="Vi" onerror="logoFallback(this)"><span class="c-item-text">Vi</span></div><div class="c-item"><img src="assets/logos/tvs-eurogrip.jpeg" alt="TVS Eurogrip" onerror="logoFallback(this)"><span class="c-item-text">TVS Eurogrip</span></div><div class="c-item"><img src="assets/logos/red-tape.jpeg" alt="Red Tape" onerror="logoFallback(this)"><span class="c-item-text">Red Tape</span></div><div class="c-item"><img src="assets/logos/balco.png" alt="BALCO" onerror="logoFallback(this)"><span class="c-item-text">BALCO</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:3.5rem 0 4.5rem;border-bottom:0.5px solid rgba(26,23,18,0.08)">
+    <div class="hero-stat-strip">
+      <div class="hs"><div class="hs-n">10+</div><div class="hs-l">Years of craft</div></div>
+      <div class="hs"><div class="hs-n">2</div><div class="hs-l">Delhi & Mumbai</div></div>
+      <div class="hs"><div class="hs-n">50+</div><div class="hs-l">Brand campaigns</div></div>
+      <div class="hs"><div class="hs-n">10</div><div class="hs-l">Days to delivery</div></div>
+    </div>
+  </section>
+
+  <section class="svc-section">
+    <div class="section-rule"><h2>What we do</h2></div>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-stack">
+          <div class="svc-layer svc-layer-img2"><img src="https://vumbnail.com/671144552_large.jpg" alt="" loading="lazy"></div>
+          <div class="svc-layer svc-layer-img1"><img src="https://vumbnail.com/785411057_large.jpg" alt="" loading="lazy"></div>
+          <div class="svc-layer svc-layer-video"><iframe class="svc-video-frame" data-src="https://player.vimeo.com/video/785412183?autoplay=1&loop=1&muted=1&background=1&controls=0" allow="autoplay" title="Brand Films & TVCs"></iframe></div>
+          <div class="svc-layer svc-layer-text">
+            <div class="svc-row-head"><span class="svc-n">01</span><span class="svc-t">Brand Films & TVCs</span></div>
+            <div class="svc-d">High-impact commercial films for national campaigns. Concept to final delivery — end to end.</div>
+          </div>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-stack">
+          <div class="svc-layer svc-layer-img2"><img src="https://vumbnail.com/766998299_large.jpg" alt="" loading="lazy"></div>
+          <div class="svc-layer svc-layer-img1"><img src="https://vumbnail.com/783873978_large.jpg" alt="" loading="lazy"></div>
+          <div class="svc-layer svc-layer-video"><iframe class="svc-video-frame" data-src="https://player.vimeo.com/video/852274819?autoplay=1&loop=1&muted=1&background=1&controls=0" allow="autoplay" title="AI-Augmented Production"></iframe></div>
+          <div class="svc-layer svc-layer-text">
+            <div class="svc-row-head"><span class="svc-n">02</span><span class="svc-t">AI-Augmented Production</span></div>
+            <div class="svc-d">Traditional craft powered by AI workflow. 10-day delivery without compromising what a film should feel like.</div>
+          </div>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-stack">
+          <div class="svc-layer svc-layer-img2"><img src="https://vumbnail.com/490713539_large.jpg" alt="" loading="lazy"></div>
+          <div class="svc-layer svc-layer-img1"><img src="https://vumbnail.com/722880360_large.jpg" alt="" loading="lazy"></div>
+          <div class="svc-layer svc-layer-video"><iframe class="svc-video-frame" data-src="https://player.vimeo.com/video/783873978?autoplay=1&loop=1&muted=1&background=1&controls=0" allow="autoplay" title="AI Creative Films"></iframe></div>
+          <div class="svc-layer svc-layer-text">
+            <div class="svc-row-head"><span class="svc-n">03</span><span class="svc-t">AI Creative Films</span></div>
+            <div class="svc-d">Fully AI-led creative productions — concept films, AI avatar content, multilingual versioning. We have our own AI showreel.</div>
+          </div>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-stack">
+          <div class="svc-layer svc-layer-img2"><img src="https://vumbnail.com/785410339_large.jpg" alt="" loading="lazy"></div>
+          <div class="svc-layer svc-layer-img1"><img src="https://vumbnail.com/372328168_large.jpg" alt="" loading="lazy"></div>
+          <div class="svc-layer svc-layer-video"><iframe class="svc-video-frame" data-src="https://player.vimeo.com/video/722880360?autoplay=1&loop=1&muted=1&background=1&controls=0" allow="autoplay" title="Casting & CastDeck"></iframe></div>
+          <div class="svc-layer svc-layer-text">
+            <div class="svc-row-head"><span class="svc-n">04</span><span class="svc-t">Casting & CastDeck</span></div>
+            <div class="svc-d">End-to-end casting for brand films, TVCs and OTT. Powered by CastDeck — India's modern casting platform.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-scale-section">
+    <div class="grid-scale-wrapper" id="gridScaleWrapper">
+      <div class="grid-scale-stage" id="gridScaleStage">
+        <div class="grid-scale-grid" id="gridScaleGrid">
+          <div class="grid-scale-cell"><iframe class="grid-scale-frame" data-src="https://player.vimeo.com/video/852274819?autoplay=1&loop=1&muted=1&background=1&controls=0" allow="autoplay" title="Maruti Brezza S-CNG"></iframe></div>
+          <div class="grid-scale-cell"><iframe class="grid-scale-frame" data-src="https://player.vimeo.com/video/783873978?autoplay=1&loop=1&muted=1&background=1&controls=0" allow="autoplay" title="Ageas Federal ft. Sachin Tendulkar"></iframe></div>
+          <div class="grid-scale-cell"><iframe class="grid-scale-frame" data-src="https://player.vimeo.com/video/722880360?autoplay=1&loop=1&muted=1&background=1&controls=0" allow="autoplay" title="Dabur Herb'l"></iframe></div>
+          <div class="grid-scale-cell"><iframe class="grid-scale-frame" data-src="https://player.vimeo.com/video/671144552?autoplay=1&loop=1&muted=1&background=1&controls=0" allow="autoplay" title="Mahindra Lifespaces"></iframe></div>
+          <div class="grid-scale-cell grid-scale-hero"><iframe class="grid-scale-frame" data-src="https://player.vimeo.com/video/785412183?autoplay=1&loop=1&muted=1&background=1&controls=0" allow="autoplay" title="Nexa Grand Vitara"></iframe></div>
+          <div class="grid-scale-cell"><iframe class="grid-scale-frame" data-src="https://player.vimeo.com/video/490713539?autoplay=1&loop=1&muted=1&background=1&controls=0" allow="autoplay" title="Noise Brand Film"></iframe></div>
+          <div class="grid-scale-cell"><iframe class="grid-scale-frame" data-src="https://player.vimeo.com/video/766998299?autoplay=1&loop=1&muted=1&background=1&controls=0" allow="autoplay" title="Bajaj Allianz"></iframe></div>
+          <div class="grid-scale-cell"><iframe class="grid-scale-frame" data-src="https://player.vimeo.com/video/872825432?autoplay=1&loop=1&muted=1&background=1&controls=0" allow="autoplay" title="Maruti HUD"></iframe></div>
+          <div class="grid-scale-cell"><iframe class="grid-scale-frame" data-src="https://player.vimeo.com/video/785412183?autoplay=1&loop=1&muted=1&background=1&controls=0" allow="autoplay" title="Nexa Grand Vitara"></iframe></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:6rem 0;border-bottom:0.5px solid rgba(26,23,18,0.08)">
+    <div class="ai-box">
+      <div class="ai-box-tag">The Bread Jam advantage</div>
+      <h3>10 years of brand storytelling.<br><em>Now at AI speed.</em></h3>
+      <p>We have integrated AI across our entire production pipeline — not to replace creative thinking, but to amplify it. Scripts that took 2 days now take 3 hours. What used to take 6 weeks is delivered in under 10 days. Same quality. AI speed.</p>
+      <div class="ai-pills">
+        <span class="ai-pill">AI-assisted scripting</span>
+        <span class="ai-pill">AI storyboarding</span>
+        <span class="ai-pill">Rapid iteration</span>
+        <span class="ai-pill">10-day delivery</span>
+        <span class="ai-pill">AI Creative Films</span>
+        <span class="ai-pill">Multilingual versioning</span>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section style="padding:6rem 0;border-bottom:0.5px solid rgba(26,23,18,0.08)">
+    <div class="stats-row">
+      <div class="stat"><div class="stat-n">10+</div><div class="stat-l">Years in production</div></div>
+      <div class="stat"><div class="stat-n">2</div><div class="stat-l">Cities — Delhi & Mumbai</div></div>
+      <div class="stat"><div class="stat-n">&#8734;</div><div class="stat-l">Stories left to tell</div></div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2>Ready to make something <em>remarkable?</em></h2>
+    <p>Tell us about your brief. We respond within 24 hours.</p>
+    <button class="btn btn-gold" onclick="goTo('contact')">Get in touch</button>
+  </section>
+
+  <footer>
+    <div class="foot-copy">© 2026 Bread Jam Productions — Delhi & Mumbai</div>
+    <div class="foot-links">
+      <a href="https://www.instagram.com/breadjamproductions_/" target="_blank">Instagram</a>
+      <a href="https://vimeo.com/user40041150" target="_blank">Vimeo</a>
+      <a href="https://cast-deck.emergent.host/" target="_blank">CastDeck</a>
+    </div>
+  </footer>
+</div>
+</div>
+
+
+<!-- ════════════════════════════════
+     WORK  — Vimeo thumbnails
+════════════════════════════════ -->
+<div id="work" class="screen">
+<div class="page">
+
+  <section class="hero">
+    <div class="eyebrow a1">Selected work</div>
+    <h1 class="a2">Films that move<br><em>people and products.</em></h1>
+  </section>
+
+  <div class="work-filters">
+    <button class="f-btn active" onclick="filterWork('all',this)">All Work</button>
+    <button class="f-btn" onclick="filterWork('automotive',this)">Automotive</button>
+    <button class="f-btn" onclick="filterWork('brand',this)">Brand Films</button>
+    <button class="f-btn" onclick="filterWork('fmcg',this)">FMCG</button>
+    <button class="f-btn" onclick="filterWork('digital',this)">Digital</button>
+    <button class="f-btn" onclick="filterWork('ai',this)">AI Films</button>
+  </div>
+
+  <div class="films-grid" id="films-grid">
+
+    <!-- AUTOMOTIVE -->
+    <div class="film-card" data-cat="automotive">
+      <div class="film-thumb">
+        <img data-vimeo="785412183" alt="Nexa Grand Vitara">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">Automotive · Launch Film</div>
+        <div class="film-brand">Nexa — Grand Vitara</div>
+        <div class="film-title">Launch Film</div>
+        <div class="film-links"><a href="https://vimeo.com/785412183" target="_blank" class="film-link">Watch Film ↗</a></div>
+      </div>
+    </div>
+
+    <div class="film-card" data-cat="automotive">
+      <div class="film-thumb">
+        <img data-vimeo="785411057" alt="Nexa Grand Vitara Hybrid">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">Automotive · TVC</div>
+        <div class="film-brand">Nexa — Grand Vitara Hybrid</div>
+        <div class="film-title">Hybrid Campaign Film</div>
+        <div class="film-links"><a href="https://vimeo.com/785411057" target="_blank" class="film-link">Watch Film ↗</a></div>
+      </div>
+    </div>
+
+    <div class="film-card" data-cat="automotive">
+      <div class="film-thumb">
+        <img data-youtube="v6e-BQdGnvU" alt="Nexa Black Edition">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">Automotive · TVC</div>
+        <div class="film-brand">Nexa — Black Edition</div>
+        <div class="film-title">Glitter & Shadow Films</div>
+        <div class="film-links">
+          <a href="https://www.youtube.com/watch?v=v6e-BQdGnvU" target="_blank" class="film-link">Glitter ↗</a>
+          <a href="https://www.youtube.com/watch?v=zIQiSP9RGg0" target="_blank" class="film-link">Shadow ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="film-card" data-cat="automotive">
+      <div class="film-thumb">
+        <img data-vimeo="852274819" alt="Maruti Brezza S-CNG">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">Automotive · TVC</div>
+        <div class="film-brand">Maruti Suzuki — Brezza S-CNG</div>
+        <div class="film-title">S-CNG Campaign</div>
+        <div class="film-links"><a href="https://vimeo.com/852274819" target="_blank" class="film-link">Watch Film ↗</a></div>
+      </div>
+    </div>
+
+    <div class="film-card" data-cat="automotive">
+      <div class="film-thumb">
+        <img data-youtube="uoB6pnOSwv4" alt="BMW iX">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">Automotive · Brand Film</div>
+        <div class="film-brand">BMW India — iX Drive50</div>
+        <div class="film-title">Brand Films</div>
+        <div class="film-links">
+          <a href="https://youtu.be/uoB6pnOSwv4" target="_blank" class="film-link">Film 1 ↗</a>
+          <a href="https://youtu.be/ZBq-QSmJU68" target="_blank" class="film-link">Film 2 ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="film-card" data-cat="automotive">
+      <div class="film-thumb">
+        <img data-youtube="O7G46msJYnM" alt="Royal Enfield">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">Automotive · Brand Film</div>
+        <div class="film-brand">Royal Enfield</div>
+        <div class="film-title">Brand Campaign</div>
+        <div class="film-links"><a href="https://youtu.be/O7G46msJYnM" target="_blank" class="film-link">Watch Film ↗</a></div>
+      </div>
+    </div>
+
+    <div class="film-card" data-cat="automotive">
+      <div class="film-thumb">
+        <img data-youtube="vh9LecV2w-A" alt="Euler Motors Turbo EV">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">Automotive · Brand Film</div>
+        <div class="film-brand">Euler Motors — Turbo EV</div>
+        <div class="film-title">EV Launch Film</div>
+        <div class="film-links"><a href="https://youtu.be/vh9LecV2w-A" target="_blank" class="film-link">Watch Film ↗</a></div>
+      </div>
+    </div>
+
+    <div class="film-card" data-cat="automotive">
+      <div class="film-thumb">
+        <img data-vimeo="785410339" alt="Grand Vitara AllGrip">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">Automotive · Launch Film</div>
+        <div class="film-brand">Maruti Suzuki — Grand Vitara AllGrip</div>
+        <div class="film-title">AllGrip Launch</div>
+        <div class="film-links"><a href="https://vimeo.com/785410339" target="_blank" class="film-link">Watch Film ↗</a></div>
+      </div>
+    </div>
+
+    <!-- BRAND FILMS -->
+    <div class="film-card" data-cat="brand">
+      <div class="film-thumb">
+        <img data-vimeo="783873978" alt="Ageas Federal Sachin Tendulkar">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">Brand Film · Insurance</div>
+        <div class="film-brand">Ageas Federal Life Insurance</div>
+        <div class="film-title">Bas Ek Call — ft. Sachin Tendulkar</div>
+        <div class="film-links"><a href="https://vimeo.com/783873978" target="_blank" class="film-link">Watch Film ↗</a></div>
+      </div>
+    </div>
+
+    <div class="film-card" data-cat="brand">
+      <div class="film-thumb">
+        <img data-vimeo="671144552" alt="Mahindra Lifespaces">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">Brand Film · Real Estate</div>
+        <div class="film-brand">Mahindra Lifespaces</div>
+        <div class="film-title">Crafting Life</div>
+        <div class="film-links"><a href="https://vimeo.com/671144552" target="_blank" class="film-link">Watch Film ↗</a></div>
+      </div>
+    </div>
+
+    <div class="film-card" data-cat="brand">
+      <div class="film-thumb">
+        <img data-vimeo="766998299" alt="Bajaj Allianz">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">Brand Film · Insurance</div>
+        <div class="film-brand">Bajaj Allianz Life Insurance</div>
+        <div class="film-title">Health Care — India's first in category</div>
+        <div class="film-links"><a href="https://vimeo.com/766998299" target="_blank" class="film-link">Watch Film ↗</a></div>
+      </div>
+    </div>
+
+    <div class="film-card" data-cat="brand">
+      <div class="film-thumb">
+        <img data-youtube="TT6OsvSu0ac" alt="Abbott HeartStrong">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">Brand Film · Healthcare</div>
+        <div class="film-brand">Abbott India</div>
+        <div class="film-title">Making India HeartStrong</div>
+        <div class="film-links"><a href="https://www.youtube.com/watch?v=TT6OsvSu0ac" target="_blank" class="film-link">Watch Film ↗</a></div>
+      </div>
+    </div>
+
+    <div class="film-card" data-cat="brand">
+      <div class="film-thumb">
+        <img data-vimeo="396397290" alt="IDBI Federal">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">Brand Film · Insurance</div>
+        <div class="film-brand">IDBI Federal Life Insurance</div>
+        <div class="film-title">The Auditions — Women's Day</div>
+        <div class="film-links"><a href="https://vimeo.com/396397290" target="_blank" class="film-link">Watch Film ↗</a></div>
+      </div>
+    </div>
+
+    <div class="film-card" data-cat="brand">
+      <div class="film-thumb">
+        <img data-youtube="jHJ5gEuMyxo" alt="BALCO Laila's Story">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">Documentary · Medical</div>
+        <div class="film-brand">BALCO Medical Centre</div>
+        <div class="film-title">Laila's Story</div>
+        <div class="film-links"><a href="https://www.youtube.com/watch?v=jHJ5gEuMyxo" target="_blank" class="film-link">Watch Film ↗</a></div>
+      </div>
+    </div>
+
+    <!-- FMCG -->
+    <div class="film-card" data-cat="fmcg">
+      <div class="film-thumb">
+        <img data-vimeo="783872392" alt="Parachute Hot Oil">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">FMCG · TVC</div>
+        <div class="film-brand">Parachute Advansed</div>
+        <div class="film-title">Hot Oil — No More Winter Hair Dryness</div>
+        <div class="film-links"><a href="https://vimeo.com/783872392" target="_blank" class="film-link">Watch Film ↗</a></div>
+      </div>
+    </div>
+
+    <div class="film-card" data-cat="fmcg">
+      <div class="film-thumb">
+        <img data-vimeo="722880360" alt="Dabur Herb'l Stop Motion">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">FMCG · Stop Motion TVC</div>
+        <div class="film-brand">Dabur Herb'l</div>
+        <div class="film-title">India's first stop-motion dental campaign</div>
+        <div class="film-links">
+          <a href="https://vimeo.com/722880360" target="_blank" class="film-link">Tulsi ↗</a>
+          <a href="https://vimeo.com/722877746" target="_blank" class="film-link">Clove ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="film-card" data-cat="fmcg">
+      <div class="film-thumb">
+        <img data-vimeo="490713539" alt="Noise Brand Film">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">FMCG · Brand Film</div>
+        <div class="film-brand">Noise</div>
+        <div class="film-title">Official Brand Films</div>
+        <div class="film-links">
+          <a href="https://vimeo.com/490713539" target="_blank" class="film-link">Film 1 ↗</a>
+          <a href="https://vimeo.com/490737124" target="_blank" class="film-link">Film 2 ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="film-card" data-cat="fmcg">
+      <div class="film-thumb">
+        <img data-vimeo="372328168" alt="Oriflame 25 Years">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">FMCG · Brand Film</div>
+        <div class="film-brand">Oriflame Sweden</div>
+        <div class="film-title">25 Years Campaign</div>
+        <div class="film-links"><a href="https://vimeo.com/372328168" target="_blank" class="film-link">Watch Film ↗</a></div>
+      </div>
+    </div>
+
+    <!-- DIGITAL -->
+    <div class="film-card" data-cat="digital">
+      <div class="film-thumb">
+        <img data-vimeo="872825432" alt="Maruti HUD">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">Digital · TVC</div>
+        <div class="film-brand">Maruti Suzuki — Heads-Up Display</div>
+        <div class="film-title">Feature TVC</div>
+        <div class="film-links"><a href="https://vimeo.com/872825432" target="_blank" class="film-link">Watch Film ↗</a></div>
+      </div>
+    </div>
+
+    <div class="film-card" data-cat="digital">
+      <div class="film-thumb">
+        <img data-vimeo="870993762" alt="Maruti Safety">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">Digital · TVC</div>
+        <div class="film-brand">Maruti Suzuki — Safety</div>
+        <div class="film-title">A Mother's Love</div>
+        <div class="film-links"><a href="https://vimeo.com/870993762" target="_blank" class="film-link">Watch Film ↗</a></div>
+      </div>
+    </div>
+
+    <div class="film-card" data-cat="digital">
+      <div class="film-thumb">
+        <img data-vimeo="872072003" alt="Maruti 360">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">Digital · TVC</div>
+        <div class="film-brand">Maruti Suzuki — 360 Camera</div>
+        <div class="film-title">Park Safely</div>
+        <div class="film-links"><a href="https://vimeo.com/872072003" target="_blank" class="film-link">Watch Film ↗</a></div>
+      </div>
+    </div>
+
+    <div class="film-card" data-cat="digital">
+      <div class="film-thumb">
+        <img data-vimeo="872079038" alt="Maruti Airbags">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">Digital · TVC</div>
+        <div class="film-brand">Maruti Suzuki — Airbags</div>
+        <div class="film-title">6 Airbags Safety TVC</div>
+        <div class="film-links"><a href="https://vimeo.com/872079038" target="_blank" class="film-link">Watch Film ↗</a></div>
+      </div>
+    </div>
+
+    <!-- AI -->
+    <div class="film-card" data-cat="ai">
+      <div class="film-thumb">
+        <img data-youtube="2-MW_xwO2OI" alt="Maruti Brezza AI">
+        <div class="play-overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+      </div>
+      <div class="film-info">
+        <div class="film-cat">AI Film · Demo</div>
+        <div class="film-brand">Maruti Suzuki — Brezza</div>
+        <div class="film-title">AI-Led Content Demo</div>
+        <div class="film-links"><a href="https://youtu.be/2-MW_xwO2OI" target="_blank" class="film-link">Watch Film ↗</a></div>
+      </div>
+    </div>
+
+  </div><!-- /films-grid -->
+
+  <section class="cta-band" style="margin-top:2px">
+    <h2>Have a brief? Let's <em>talk.</em></h2>
+    <p>We respond to every enquiry within 24 hours.</p>
+    <button class="btn btn-gold" onclick="goTo('contact')">Start a conversation</button>
+  </section>
+
+  <footer>
+    <div class="foot-copy">© 2026 Bread Jam Productions — Delhi & Mumbai</div>
+    <div class="foot-links">
+      <a href="https://www.instagram.com/breadjamproductions_/" target="_blank">Instagram</a>
+      <a href="https://vimeo.com/user40041150" target="_blank">Vimeo</a>
+      <a href="https://cast-deck.emergent.host/" target="_blank">CastDeck</a>
+    </div>
+  </footer>
+</div>
+</div>
+
+
+<!-- ════════════════════════════════
+     SERVICES
+════════════════════════════════ -->
+<div id="services" class="screen">
+<div class="page">
+
+  <section class="hero">
+    <div class="eyebrow a1">Our services</div>
+    <h1 class="a2">Everything a brand<br>needs to tell its <em>story.</em></h1>
+    <p class="a3">From full-scale TVC production to AI-generated creative films — we cover the complete spectrum of brand storytelling. Delhi and Mumbai.</p>
+  </section>
+
+  <div class="svc-rows">
+    <div class="svc-row-item">
+      <div class="svc-row-num">01</div>
+      <div><div class="svc-row-title">Brand Films & TVCs</div><div class="svc-row-desc">End-to-end production for television and digital — scripting, casting, shoot, post and delivery. Our core capability for 10+ years.</div></div>
+      <ul class="svc-row-list"><li>30, 60 & 90 second TVCs</li><li>Long-form brand films</li><li>Product launch films</li><li>Multi-language versions</li></ul>
+    </div>
+    <div class="svc-row-item">
+      <div class="svc-row-num">02</div>
+      <div><div class="svc-row-title">AI-Augmented Production</div><div class="svc-row-desc">Same crew, same locations, same talent — AI accelerates scripting, storyboarding and post. Delivery in under 10 days.</div></div>
+      <ul class="svc-row-list"><li>AI script development</li><li>AI storyboarding & pre-viz</li><li>AI-assisted editing</li><li>10-day delivery guarantee</li></ul>
+    </div>
+    <div class="svc-row-item">
+      <div class="svc-row-num">03</div>
+      <div><div class="svc-row-title">AI Creative Films</div><div class="svc-row-desc">Fully AI-led creative productions — concept films, AI avatar content, social-first AI videos and multilingual versioning.</div></div>
+      <ul class="svc-row-list"><li>AI concept films</li><li>AI avatar productions</li><li>AI social content</li><li>Multilingual AI dubbing</li></ul>
+    </div>
+    <div class="svc-row-item">
+      <div class="svc-row-num">04</div>
+      <div><div class="svc-row-title">Documentaries</div><div class="svc-row-desc">Purpose-led brand documentaries for CSR, brand purpose and institutional storytelling. Shot across India.</div></div>
+      <ul class="svc-row-list"><li>Brand purpose films</li><li>CSR documentaries</li><li>Corporate stories</li><li>Multi-episode series</li></ul>
+    </div>
+    <div class="svc-row-item">
+      <div class="svc-row-num">05</div>
+      <div><div class="svc-row-title">Casting & CastDeck</div><div class="svc-row-desc">Full casting services for brand films, TVCs and OTT. Indian and international talent. Powered by CastDeck.</div></div>
+      <ul class="svc-row-list"><li>Brand film casting</li><li>International talent</li><li>OTT & feature casting</li><li>CastDeck platform</li></ul>
+    </div>
+    <div class="svc-row-item">
+      <div class="svc-row-num">06</div>
+      <div><div class="svc-row-title">Agency Partnerships</div><div class="svc-row-desc">Full production or white-label partner for agencies of all sizes. We handle production, you handle the client.</div></div>
+      <ul class="svc-row-list"><li>Full production partner</li><li>White-label productions</li><li>Overflow capacity</li><li>Pan-India shoots</li></ul>
+    </div>
+  </div>
+
+  <section style="padding:5rem 0;border-bottom:0.5px solid rgba(26,23,18,0.08)">
+    <div class="ai-box">
+      <div class="ai-box-tag">AI Video Production</div>
+      <h3>The future of brand content<br><em>is already here.</em></h3>
+      <p>We produce fully AI-led creative films alongside our traditional productions. We have our own AI showreel — ask us to share it.</p>
+    </div>
+    <div class="ai-svc-grid" style="margin-top:1px">
+      <div class="ai-svc-card"><div class="asc-title">AI Concept Films</div><div class="asc-desc">Cinematic AI-generated films for brand campaigns and social.</div></div>
+      <div class="ai-svc-card"><div class="asc-title">AI Avatar Videos</div><div class="asc-desc">Digital presenter videos — no shoot needed. Multiple languages.</div></div>
+      <div class="ai-svc-card"><div class="asc-title">AI Dubbing</div><div class="asc-desc">Lip-sync accurate multilingual versions of existing films.</div></div>
+      <div class="ai-svc-card"><div class="asc-title">AI Social Content</div><div class="asc-desc">Short-form AI-enhanced content for Reels, Shorts and digital.</div></div>
+      <div class="ai-svc-card"><div class="asc-title">Hybrid Films</div><div class="asc-desc">Real footage combined with AI-generated sequences and effects.</div></div>
+      <div class="ai-svc-card"><div class="asc-title">AI UGC</div><div class="asc-desc">Authentic-looking UGC content produced at scale with AI.</div></div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2>Let's discuss <em>your brief.</em></h2>
+    <p>Every project starts with a conversation.</p>
+    <button class="btn btn-gold" onclick="goTo('contact')">Get in touch</button>
+  </section>
+
+  <footer>
+    <div class="foot-copy">© 2026 Bread Jam Productions — Delhi & Mumbai</div>
+    <div class="foot-links">
+      <a href="https://www.instagram.com/breadjamproductions_/" target="_blank">Instagram</a>
+      <a href="https://vimeo.com/user40041150" target="_blank">Vimeo</a>
+      <a href="https://cast-deck.emergent.host/" target="_blank">CastDeck</a>
+    </div>
+  </footer>
+</div>
+</div>
+
+
+<!-- ════════════════════════════════
+     ABOUT
+════════════════════════════════ -->
+<div id="about" class="screen">
+<div class="page">
+
+  <section class="hero">
+    <div class="eyebrow a1">About Bread Jam Productions</div>
+    <h1 class="a2">We don't make<br>videos. We make<br><em>brand films.</em></h1>
+    <p class="a3">Premium commercial storytelling for India's most ambitious brands — now powered by AI to deliver faster, bolder, and at greater scale.</p>
+    <div class="year-badge a3" style="margin-top:2rem">Est. 2013 · Delhi & Mumbai</div>
+  </section>
+
+  <section style="padding:6rem 0;border-bottom:0.5px solid rgba(26,23,18,0.08)">
+    <div class="belief-inner">
+      <div class="belief-label">Our belief</div>
+      <div class="belief-quote">Great brand films are not made by tools or technology. They are made by people who <em>obsess over craft</em> — and use every available advantage to serve that craft better.</div>
+    </div>
+  </section>
+
+  <section style="padding:6rem 0;border-bottom:0.5px solid rgba(26,23,18,0.08)">
+    <div class="section-rule"><h2>What we do</h2></div>
+    <div class="svc-grid">
+      <div class="svc-card"><div class="svc-n">01</div><div class="svc-t">Brand & Commercial Films</div><div class="svc-d">High-impact TVCs and brand films for national campaigns. Concept to final delivery — end to end.</div></div>
+      <div class="svc-card"><div class="svc-n">02</div><div class="svc-t">Digital & Social Content</div><div class="svc-d">Platform-native content built for performance — Reels, YouTube films, campaign suites for the scroll-first era.</div></div>
+      <div class="svc-card"><div class="svc-n">03</div><div class="svc-t">Documentaries & Web Series</div><div class="svc-d">Long-form storytelling for brands and platforms. We find the human story inside every brief.</div></div>
+      <div class="svc-card"><div class="svc-n">04</div><div class="svc-t">AI-Augmented Production</div><div class="svc-d">Faster pre-production, intelligent scripting, scaled content variants — AI as a creative tool, not a shortcut.</div></div>
+    </div>
+  </section>
+
+  <section style="padding:6rem 0;border-bottom:0.5px solid rgba(26,23,18,0.08)">
+    <div class="ai-box">
+      <div class="ai-box-tag">The Bread Jam advantage</div>
+      <h3>10 years of brand storytelling.<br><em>Now at AI speed.</em></h3>
+      <p>We have integrated AI across our production workflow — not to replace creative thinking, but to amplify it. The result: sharper concepts developed faster, more content variants from a single shoot, quicker revisions, and significantly leaner budgets — without any compromise on quality.</p>
+      <div class="ai-pills">
+        <span class="ai-pill">AI-assisted scripting</span>
+        <span class="ai-pill">Rapid concept iteration</span>
+        <span class="ai-pill">Scaled content variants</span>
+        <span class="ai-pill">Same-day revisions</span>
+        <span class="ai-pill">Lean production budgets</span>
+        <span class="ai-pill">AI Creative Films</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:6rem 0;border-bottom:0.5px solid rgba(26,23,18,0.08)">
+    <div class="section-rule"><h2>Brands we've built for</h2></div>
+    <div class="clients-grid">
+      <div class="marquee-track">
+      <div class="c-item"><img src="assets/logos/maruti-suzuki.png" alt="Maruti Suzuki" onerror="logoFallback(this)"><span class="c-item-text">Maruti Suzuki</span></div><div class="c-item"><img src="assets/logos/nexa.png" alt="Nexa" onerror="logoFallback(this)"><span class="c-item-text">Nexa</span></div><div class="c-item"><img src="assets/logos/bmw-india.png" alt="BMW India" onerror="logoFallback(this)"><span class="c-item-text">BMW India</span></div><div class="c-item"><img src="assets/logos/royal-enfield.png" alt="Royal Enfield" onerror="logoFallback(this)"><span class="c-item-text">Royal Enfield</span></div>
+      <div class="c-item"><img src="assets/logos/nestle.jpeg" alt="Nestlé" onerror="logoFallback(this)"><span class="c-item-text">Nestlé</span></div><div class="c-item"><img src="assets/logos/dabur.png" alt="Dabur" onerror="logoFallback(this)"><span class="c-item-text">Dabur</span></div><div class="c-item"><img src="assets/logos/parachute.jpeg" alt="Parachute" onerror="logoFallback(this)"><span class="c-item-text">Parachute</span></div><div class="c-item"><img src="assets/logos/oriflame.jpeg" alt="Oriflame" onerror="logoFallback(this)"><span class="c-item-text">Oriflame</span></div>
+      <div class="c-item"><img src="assets/logos/ageas-federal.avif" alt="Ageas Federal" onerror="logoFallback(this)"><span class="c-item-text">Ageas Federal</span></div><div class="c-item"><img src="assets/logos/bajaj-allianz.jpeg" alt="Bajaj Allianz" onerror="logoFallback(this)"><span class="c-item-text">Bajaj Allianz</span></div><div class="c-item"><img src="assets/logos/idbi-federal.jpeg" alt="IDBI Federal" onerror="logoFallback(this)"><span class="c-item-text">IDBI Federal</span></div><div class="c-item"><img src="assets/logos/abbott.jpeg" alt="Abbott" onerror="logoFallback(this)"><span class="c-item-text">Abbott</span></div>
+      <div class="c-item"><img src="assets/logos/noise.jpeg" alt="Noise" onerror="logoFallback(this)"><span class="c-item-text">Noise</span></div><div class="c-item"><img src="assets/logos/mahindra.jpeg" alt="Mahindra" onerror="logoFallback(this)"><span class="c-item-text">Mahindra</span></div><div class="c-item"><img src="assets/logos/airtel.jpeg" alt="Airtel" onerror="logoFallback(this)"><span class="c-item-text">Airtel</span></div><div class="c-item"><img src="assets/logos/raymond.jpeg" alt="Raymond" onerror="logoFallback(this)"><span class="c-item-text">Raymond</span></div>
+      <div class="c-item"><img src="assets/logos/byjus.jpeg" alt="Byju's" onerror="logoFallback(this)"><span class="c-item-text">Byju's</span></div><div class="c-item"><img src="assets/logos/cipla.png" alt="Cipla" onerror="logoFallback(this)"><span class="c-item-text">Cipla</span></div><div class="c-item"><img src="assets/logos/kia.png" alt="KIA" onerror="logoFallback(this)"><span class="c-item-text">KIA</span></div><div class="c-item"><img src="assets/logos/balco.png" alt="BALCO" onerror="logoFallback(this)"><span class="c-item-text">BALCO</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:6rem 0;border-bottom:0.5px solid rgba(26,23,18,0.08)">
+    <div class="stats-row">
+      <div class="stat"><div class="stat-n">10+</div><div class="stat-l">Years in production</div></div>
+      <div class="stat"><div class="stat-n">2</div><div class="stat-l">Cities — Delhi & Mumbai</div></div>
+      <div class="stat"><div class="stat-n">&#8734;</div><div class="stat-l">Stories left to tell</div></div>
+    </div>
+  </section>
+
+  <section class="founder-section">
+    <div class="section-rule"><h2>The people behind it</h2></div>
+    <div class="founder-layout">
+      <div class="founder-id">
+        <div class="f-avatar">KS</div>
+        <div class="f-name">Karan Sejwal</div>
+        <div class="f-role">Co-Founder & Director</div>
+        <div class="f-loc">Delhi · Mumbai</div>
+        <div class="f-contact"><a href="mailto:karan@breadjamproductions.com">karan@breadjamproductions.com</a><br><a href="tel:+919891451721">+91 9891451721</a></div>
+      </div>
+      <div>
+        <div class="founder-story-quote">I enjoy building things — not just films, but systems. And I believe every brand has a story worth telling — our job is to find the most honest way to tell it.</div>
+        <p class="founder-story-body">Bread Jam was built on one simple conviction: that great commercial filmmaking should be driven by craft first, and everything else second.<br><br>
+        Karan and Nisha Sejwal started Bread Jam Productions in 2013 — not with investors or a family legacy, but with a genuine belief that storytelling done right changes the way people feel about a brand. Both started as spot boys. They saw every aspect of production from the ground up.<br><br>
+        Over 10 years they built relationships with <strong>Maruti Suzuki, Nexa, BMW, Nestlé, Dabur, Ageas Federal with Sachin Tendulkar, Mahindra, Noise, Raymond and many others</strong> — not through pitching, but through the work. Through showing up and caring more about the brief than anyone else in the room.<br><br>
+        In 2024, they integrated AI across the entire production workflow. <strong>Same quality. AI speed.</strong> What used to take 6 weeks is delivered in under 10 days.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="team-section">
+    <div class="section-rule"><h2>Our team</h2></div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="t-avatar">NS</div>
+        <div class="t-name">Nisha Sejwal</div>
+        <div class="t-role">Producer</div>
+        <div class="t-detail"><a href="mailto:nisha@breadjamproductions.com">nisha@breadjamproductions.com</a><br><a href="tel:+918800161881">+91 8800161881</a></div>
+      </div>
+      <div class="team-card">
+        <div class="t-avatar">KS</div>
+        <div class="t-name">Kritika Sharma</div>
+        <div class="t-role">Managing Director</div>
+        <div class="t-detail">Managing overall business operations and strategic direction across Delhi and Mumbai.</div>
+      </div>
+      <div class="team-card">
+        <div class="t-avatar">BJ</div>
+        <div class="t-name">Bread Jam Casting</div>
+        <div class="t-role">Casting Division</div>
+        <div class="t-detail">India & international talent network for brand films, TVCs and OTT productions.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="castdeck-section">
+    <div class="section-rule"><h2>Also by Bread Jam</h2></div>
+    <div class="cd-box">
+      <h3>CastDeck — India's <em>modern casting platform.</em></h3>
+      <p>We built CastDeck because casting in India still runs on WhatsApp groups, scattered PDFs and random referrals. CastDeck creates a clean, organised, searchable platform where casting happens professionally and efficiently. Talent always free. Production houses pay.</p>
+      <a href="https://cast-deck.emergent.host/" target="_blank" class="btn btn-gold">Visit CastDeck ↗</a>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2>Ready to make something <em>remarkable?</em></h2>
+    <p>Let's talk about your next brand film.</p>
+    <button class="btn btn-gold" onclick="goTo('contact')">Get in touch</button>
+  </section>
+
+  <footer>
+    <div class="foot-copy">© 2026 Bread Jam Productions — Delhi & Mumbai</div>
+    <div class="foot-links">
+      <a href="https://www.instagram.com/breadjamproductions_/" target="_blank">Instagram</a>
+      <a href="https://vimeo.com/user40041150" target="_blank">Vimeo</a>
+      <a href="https://cast-deck.emergent.host/" target="_blank">CastDeck</a>
+    </div>
+  </footer>
+</div>
+</div>
+
+
+<!-- ════════════════════════════════
+     CONTACT
+════════════════════════════════ -->
+<div id="contact" class="screen">
+<div class="page">
+
+  <section class="hero">
+    <div class="eyebrow a1">Get in touch</div>
+    <h1 class="a2">Let's make something<br><em>remarkable.</em></h1>
+    <p class="a3">Tell us about your project. We'll come back within 24 hours with how we'd approach it.</p>
+  </section>
+
+  <div class="contact-body">
+    <div>
+      <div class="ci-label">Reach us directly</div>
+      <div class="ci-person">
+        <div class="ci-name">Karan Sejwal</div>
+        <div class="ci-role">Co-Founder & Director</div>
+        <div class="ci-detail"><a href="mailto:karan@breadjamproductions.com">karan@breadjamproductions.com</a><br><a href="tel:+919891451721">+91 9891451721</a></div>
+      </div>
+      <div class="ci-person">
+        <div class="ci-name"></div>
+        <div class="ci-role">Producer</div>
+        <div class="ci-detail"><a href="mailto:nisha@breadjamproductions.com">nisha@breadjamproductions.com</a><br><a href="tel:+918800161881">+91 8800161881</a></div>
+      </div>
+      <div class="ci-rule"></div>
+      <div class="ci-city">
+        <div class="ci-city-name">Delhi — Primary Office</div>
+        <div class="ci-city-addr">W-200, PVC Market, Jwala Puri<br>Paschim Vihar, New Delhi — 110087</div>
+      </div>
+      <div class="ci-city">
+        <div class="ci-city-name">Mumbai</div>
+        <div class="ci-city-addr">Active presence for shoots<br>and client meetings</div>
+      </div>
+      <div class="ci-rule"></div>
+      <div class="soc-row">
+        <a href="https://www.instagram.com/breadjamproductions_/" target="_blank" class="soc-btn">Instagram</a>
+        <a href="https://www.facebook.com/breadjamproductions" target="_blank" class="soc-btn">Facebook</a>
+        <a href="https://vimeo.com/user40041150" target="_blank" class="soc-btn">Vimeo</a>
+        <a href="https://www.youtube.com/channel/UCEwM997cCiuvhHNJIvOJlHA/videos" target="_blank" class="soc-btn">YouTube</a>
+      </div>
+    </div>
+    <div>
+      <form onsubmit="handleForm(event)">
+        <div class="form-2col">
+          <div class="form-g"><label class="form-lbl">Your name</label><input type="text" class="form-ctrl" placeholder="Full name" required></div>
+          <div class="form-g"><label class="form-lbl">Company</label><input type="text" class="form-ctrl" placeholder="Brand or agency"></div>
+        </div>
+        <div class="form-g"><label class="form-lbl">Email</label><input type="email" class="form-ctrl" placeholder="your@email.com" required></div>
+        <div class="form-g"><label class="form-lbl">Phone</label><input type="tel" class="form-ctrl" placeholder="+91"></div>
+        <div class="form-g">
+          <label class="form-lbl">Project type</label>
+          <select class="form-ctrl">
+            <option value="" disabled selected>Select a service</option>
+            <option>Brand Film / TVC</option>
+            <option>AI-Augmented Production</option>
+            <option>AI Creative Film</option>
+            <option>Documentary</option>
+            <option>Digital & Social Content</option>
+            <option>Casting Services</option>
+            <option>Agency Partnership</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-g"><label class="form-lbl">Tell us about your brief</label><textarea class="form-ctrl" placeholder="Brief overview, timeline, budget range — the more context the better."></textarea></div>
+        <button type="submit" class="form-submit">Send Enquiry</button>
+      </form>
+    </div>
+  </div>
+
+  <section class="other-contact">
+    <div class="section-rule"><h2>Other ways to connect</h2></div>
+    <div class="oc-grid">
+      <div class="oc-card">
+        <div class="oc-type">For agencies</div>
+        <div class="oc-title">Production partnerships</div>
+        <div class="oc-desc">Looking for a reliable production partner for client briefs? We work full production or white-label with agencies of all sizes.</div>
+        <a href="mailto:karan@breadjamproductions.com?subject=Agency Partnership" class="oc-link">Discuss a partnership →</a>
+      </div>
+      <div class="oc-card">
+        <div class="oc-type">Casting</div>
+        <div class="oc-title">Bread Jam Casting & CastDeck</div>
+        <div class="oc-desc">Need casting support? Our team and CastDeck platform serve productions across India with Indian and international talent.</div>
+        <a href="https://cast-deck.emergent.host/" target="_blank" class="oc-link">Visit CastDeck →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-copy">© 2026 Bread Jam Productions — Delhi & Mumbai</div>
+    <div class="foot-links">
+      <a href="https://www.instagram.com/breadjamproductions_/" target="_blank">Instagram</a>
+      <a href="https://vimeo.com/user40041150" target="_blank">Vimeo</a>
+      <a href="https://cast-deck.emergent.host/" target="_blank">CastDeck</a>
+    </div>
+  </footer>
+</div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
