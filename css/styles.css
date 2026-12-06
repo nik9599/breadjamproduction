@@ -786,3 +786,7 @@ footer.site-footer{display:block;padding:0;border-top:0;margin-top:5rem;width:10
 .stats-intro-meta{gap:.6rem}
 .stats-intro-meta .year-badge::before{display:none}
 .stats-intro-meta .year-badge{padding-left:14px}
+
+/* footer sign-off: smaller (was up to 13rem / 12vw) */
+.foot-big{font-size:clamp(2.6rem,7.5vw,8rem);margin-top:3.5rem}
+@media(max-width:720px){.foot-big{margin-top:2.5rem}}
