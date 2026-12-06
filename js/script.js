@@ -2,9 +2,30 @@ var SCREENS = ['home','work','services','about','contact'];
 
 // opts.instant: jump to the top instead of smooth-scrolling (used for back/forward
 // and deep links, where a long smooth scroll from the old position feels broken)
+// adko-style page transition: a paper-coloured veil fades in (350ms), the screen
+// swaps underneath, then the veil fades out (600ms) while the new hero rises in.
+var veilBusy = false;
 function goTo(id, opts){
   if(SCREENS.indexOf(id) === -1) id = 'home';
   opts = opts || {};
+  var veil = document.querySelector('.page-veil');
+  var current = document.querySelector('.screen.active');
+  if(veil && !opts.instant && !prefersReducedMotion && current && current.id !== id){
+    if(veilBusy) return;
+    veilBusy = true;
+    closeNav();
+    veil.classList.add('on');
+    setTimeout(function(){
+      swapScreen(id, { instant:true, fromHistory:opts.fromHistory });
+      veil.classList.remove('on');
+      veilBusy = false;
+    }, 380);
+    return;
+  }
+  swapScreen(id, opts);
+}
+
+function swapScreen(id, opts){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.querySelectorAll('.nav-links a').forEach(a=>{
     a.classList.remove('active');
@@ -125,12 +146,23 @@ function initReveal(){
   var targets = document.querySelectorAll(
     '.section-rule, .svc-card, .stat, .team-card, .ai-svc-card, .svc-row-item, ' +
     '.oc-card, .founder-id, .founder-story-quote, .founder-story-body, .ai-box, ' +
-    '.cd-box, .film-card, .belief-quote, .contact-body > div'
+    '.cd-box, .film-card, .belief-quote, .contact-body > div, .stats-intro'
   );
   targets.forEach(function(el, i){
     el.classList.add('reveal');
-    el.style.transitionDelay = (i % 6) * 70 + 'ms';
+    el.style.transitionDelay = (i % 6) * 100 + 'ms';
   });
+  // CTA band and footer: each child rises 10vh, +100ms apart
+  var ups = [];
+  document.querySelectorAll('.cta-band, footer').forEach(function(block){
+    Array.from(block.children).forEach(function(child, i){
+      child.classList.add('reveal-up');
+      child.style.transitionDelay = i * 100 + 'ms';
+      ups.push(child);
+    });
+  });
+  targets = Array.from(targets).concat(ups);
+  if(prefersReducedMotion){ ups.forEach(function(el){ el.classList.add('is-visible'); }); }
   if(prefersReducedMotion || !('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(entry){
@@ -152,8 +184,8 @@ function initMagnets(){
   els.forEach(function(el){
     el.addEventListener('mousemove', function(e){
       var r = el.getBoundingClientRect();
-      var x = (e.clientX - r.left - r.width / 2) * 0.25;
-      var y = (e.clientY - r.top - r.height / 2) * 0.25;
+      var x = ((e.clientX - r.left) / r.width - 0.5) * 16;
+      var y = ((e.clientY - r.top) / r.height - 0.5) * 16;
       el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
     });
     el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
@@ -166,23 +198,31 @@ function initCursor(){
   dot.className = 'cursor-dot';
   document.body.appendChild(dot);
   document.body.classList.add('has-custom-cursor');
-  var cx = -100, cy = -100, queued = false;
+  // the dot eases towards the pointer (adko's mouse-follow smoothing), so the
+  // "Watch" label trails slightly behind it over the films
+  var cx = -100, cy = -100, x = -100, y = -100, running = false;
+  function follow(){
+    x += (cx - x) * 0.28; y += (cy - y) * 0.28;
+    dot.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%)';
+    if(Math.abs(cx - x) > 0.1 || Math.abs(cy - y) > 0.1) requestAnimationFrame(follow);
+    else running = false;
+  }
   window.addEventListener('mousemove', function(e){
     cx = e.clientX; cy = e.clientY;
-    if(queued) return;
-    queued = true;
-    requestAnimationFrame(function(){
-      queued = false;
-      dot.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0) translate(-50%,-50%)';
-    });
+    if(x === -100){ x = cx; y = cy; }
+    if(!running){ running = true; requestAnimationFrame(follow); }
   }, { passive: true });
-  var growSelector = 'a, button, .film-card, .c-item, input, textarea, select';
+  var xlSelector = '.hero-image-block, .film-card, .grid-scale-cell';
+  var growSelector = 'a, button, .c-item, input, textarea, select';
   document.addEventListener('mouseover', function(e){
-    if(e.target.closest('.hero-image-block')){ dot.classList.add('grow-xl'); return; }
+    var xl = e.target.closest(xlSelector);
+    if(xl && !e.target.closest('a, button')){ dot.setAttribute('data-label', 'Watch'); dot.classList.remove('grow'); dot.classList.add('grow-xl'); return; }
+    dot.classList.remove('grow-xl');
     if(e.target.closest(growSelector)) dot.classList.add('grow');
   });
   document.addEventListener('mouseout', function(e){
-    if(e.target.closest('.hero-image-block')){ dot.classList.remove('grow-xl'); return; }
+    var to = e.relatedTarget;
+    if(e.target.closest(xlSelector) && !(to && to.closest && to.closest(xlSelector))) dot.classList.remove('grow-xl');
     if(e.target.closest(growSelector)) dot.classList.remove('grow');
   });
 }
@@ -317,19 +357,30 @@ function initHeroReveal(){
   render(measure());
 }
 
+// adko-style word drum: the words sit on the four faces of a box that flips on its
+// X axis — hold 1400ms, turn 90deg in 600ms inOutQuart (CSS keyframes heroDrum)
 function initHeroWordRotate(){
   var el = document.getElementById('hero-word');
   if(!el) return;
-  var words = el.getAttribute('data-words').split(',');
-  var i = 0;
-  setInterval(function(){
-    el.classList.add('swap');
-    setTimeout(function(){
-      i = (i + 1) % words.length;
-      el.textContent = words[i];
-      el.classList.remove('swap');
-    }, 400);
-  }, 2600);
+  var words = el.getAttribute('data-words').split(',').slice(0, 4);
+  while(words.length < 4) words.push(words[words.length - 1]);
+  var wrap = el.parentElement;
+  wrap.setAttribute('role', 'text');
+  wrap.setAttribute('aria-label', words.join(' '));
+  var drum = document.createElement('div');
+  drum.className = 'hero-drum';
+  drum.setAttribute('aria-hidden', 'true');
+  words.forEach(function(w, i){
+    var face = document.createElement('div');
+    face.className = 'hero-face';
+    face.style.transform = 'rotateX(' + (-90 * i) + 'deg) translateZ(-0.39em)';
+    var word = document.createElement('span');
+    word.className = 'hero-word';
+    word.textContent = w;
+    face.appendChild(word);
+    drum.appendChild(face);
+  });
+  wrap.replaceChild(drum, el);
 }
 
 function initCountUp(){
@@ -344,21 +395,27 @@ function initCountUp(){
   });
   if(targets.length === 0) return;
 
+  // adko-style rolling numbers: every digit is a column of 0-9 twice over that rolls
+  // up to its value (2000ms ease), like an odometer
+  if(!prefersReducedMotion){
+    targets.forEach(function(el){
+      el.setAttribute('aria-label', el.dataset.target + el.dataset.suffix);
+      el.textContent = '';
+      el.dataset.target.split('').forEach(function(d){
+        var box = document.createElement('span'); box.className = 'odo'; box.setAttribute('aria-hidden', 'true');
+        var col = document.createElement('span'); col.className = 'odo-col'; col.dataset.digit = d;
+        for(var k = 0; k < 20; k++){ var n = document.createElement('span'); n.textContent = k % 10; col.appendChild(n); }
+        box.appendChild(col); el.appendChild(box);
+      });
+      if(el.dataset.suffix){ var sfx = document.createElement('span'); sfx.setAttribute('aria-hidden', 'true'); sfx.textContent = el.dataset.suffix; el.appendChild(sfx); }
+    });
+  }
   function animate(el){
-    var target = parseInt(el.dataset.target, 10);
-    var suffix = el.dataset.suffix;
-    if(prefersReducedMotion){ el.textContent = target + suffix; return; }
-    el.textContent = '0' + suffix;
-    var duration = 1400;
-    var start = null;
-    function step(ts){
-      if(!start) start = ts;
-      var progress = Math.min((ts - start) / duration, 1);
-      var eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = Math.round(eased * target) + suffix;
-      if(progress < 1) window.requestAnimationFrame(step);
-    }
-    window.requestAnimationFrame(step);
+    if(prefersReducedMotion) return;
+    el.querySelectorAll('.odo-col').forEach(function(col, i){
+      col.style.transitionDelay = i * 80 + 'ms';
+      col.style.transform = 'translateY(' + (-(10 + parseInt(col.dataset.digit, 10)) * 5) + '%)';
+    });
   }
 
   if(!('IntersectionObserver' in window)){
@@ -374,6 +431,31 @@ function initCountUp(){
     });
   }, {threshold:0.4});
   targets.forEach(function(el){ io.observe(el); });
+}
+
+// "fill text": quote lines fill from grey to ink once 15% in view, and reset when
+// scrolled out so they fill again next time (adko's Fill Text / Out View pair)
+function initFillText(){
+  var els = document.querySelectorAll('.fill-text');
+  if(!els.length) return;
+  if(prefersReducedMotion || !('IntersectionObserver' in window)){ els.forEach(function(el){ el.classList.add('is-filled'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){ entry.target.classList.toggle('is-filled', entry.isIntersecting); });
+  }, { rootMargin: '0px 0px -15% 0px' });
+  els.forEach(function(el){ io.observe(el); });
+}
+
+// text-roll buttons: wrap the label in two copies that swap on hover
+function initTextRoll(){
+  document.querySelectorAll('.btn, .nav-cta').forEach(function(el){
+    if(el.children.length || !el.textContent.trim()) return;
+    var label = el.textContent.trim();
+    el.textContent = '';
+    var roll = document.createElement('span'); roll.className = 'roll';
+    var a = document.createElement('span'); a.textContent = label;
+    var b = document.createElement('span'); b.textContent = label; b.setAttribute('aria-hidden', 'true');
+    roll.appendChild(a); roll.appendChild(b); el.appendChild(roll);
+  });
 }
 
 function sizeIframeCover(container, iframe, buffer){
@@ -637,6 +719,8 @@ document.addEventListener('DOMContentLoaded', function(){
   initHeroReveal();
   initHeroWordRotate();
   initCountUp();
+  initFillText();
+  initTextRoll();
   initNavAutoHide();
   initSvcVideos();
   initGridScale();
