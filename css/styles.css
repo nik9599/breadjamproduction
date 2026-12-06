@@ -767,3 +767,10 @@ footer.site-footer{display:block;padding:0;border-top:0;margin-top:5rem;width:10
   .foot-big{margin-top:3rem;white-space:normal}
   .foot-bar{padding:1.4rem 1.25rem}
 }
+
+/* tilted reel: a little slower (45s → 60s a loop) and more air between the cards.
+   Spacing is a margin on every card (not flex gap) so the duplicated half is exactly
+   50% wide and the -50% loop restarts without a jump */
+.hero-slider-inner{animation-duration:60s;gap:0}
+.hero-image-block{margin-right:22px}
+@media(max-width:720px){.hero-image-block{margin-right:14px}}
