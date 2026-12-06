@@ -3,10 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#faf7f1">
+<meta name="theme-color" content="#ffffff">
 <title>Bread Jam Productions — Brand Films & AI-Augmented Production</title>
 <meta name="description" content="Bread Jam Productions — India's premium AI-augmented brand film studio. Delhi & Mumbai.">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Anton&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 <script>
 // Defined here (not js/script.js, which loads at the end of body) because an
@@ -50,13 +54,10 @@ function logoFallback(img){
 <div class="page">
 
   <section class="hero">
-    <div class="eyebrow a1">Delhi &amp; Mumbai — Est. 2013</div>
-    <div class="hero-word-wrap a2">
+    <div class="hero-word-wrap a1">
       <span class="hero-word" id="hero-word" data-words="Films.,Craft.,Speed.,Stories.">Films.</span>
     </div>
-    <div class="hero-tagline a3">We lead with craft. We scale with AI.</div>
-    <p class="hero-sub a3">India's premium AI-augmented production studio. TVCs, brand films and AI creative content for India's biggest brands — delivered in under 10 days.</p>
-    <div class="year-badge a3">10 years of craft · AI speed</div>
+    <div class="hero-tagline a2">We lead with craft. We scale with AI.</div>
     <!-- <div class="hero-ctas a4">
       <button class="btn btn-gold" onclick="goTo('work')">View Our Work</button>
       <button class="btn btn-outline" onclick="goTo('contact')">Start a Project</button>
@@ -111,6 +112,13 @@ function logoFallback(img){
   </section>
 
   <section style="padding:3.5rem 0 4.5rem;border-bottom:0.5px solid rgba(26,23,18,0.08)">
+    <div class="stats-intro">
+      <div class="stats-intro-meta">
+        <div class="eyebrow">Delhi &amp; Mumbai — Est. 2013</div>
+        <div class="year-badge">10 years of craft · AI speed</div>
+      </div>
+      <p class="stats-intro-text">India's premium AI-augmented production studio. TVCs, brand films and AI creative content for India's biggest brands — delivered in under 10 days.</p>
+    </div>
     <div class="hero-stat-strip">
       <div class="hs"><div class="hs-n">10+</div><div class="hs-l">Years of craft</div></div>
       <div class="hs"><div class="hs-n">2</div><div class="hs-l">Delhi & Mumbai</div></div>
@@ -684,7 +692,7 @@ function logoFallback(img){
   <section style="padding:6rem 0;border-bottom:0.5px solid rgba(26,23,18,0.08)">
     <div class="belief-inner">
       <div class="belief-label">Our belief</div>
-      <div class="belief-quote">Great brand films are not made by tools or technology. They are made by people who <em>obsess over craft</em> — and use every available advantage to serve that craft better.</div>
+      <div class="belief-quote"><span class="fill-text">Great brand films are not made by tools or technology. They are made by people who <em>obsess over craft</em> — and use every available advantage to serve that craft better.</span></div>
     </div>
   </section>
 
@@ -746,7 +754,7 @@ function logoFallback(img){
         <div class="f-contact"><a href="mailto:karan@breadjamproductions.com">karan@breadjamproductions.com</a><br><a href="tel:+919891451721">+91 9891451721</a></div>
       </div>
       <div>
-        <div class="founder-story-quote">I enjoy building things — not just films, but systems. And I believe every brand has a story worth telling — our job is to find the most honest way to tell it.</div>
+        <div class="founder-story-quote"><span class="fill-text">I enjoy building things — not just films, but systems. And I believe every brand has a story worth telling — our job is to find the most honest way to tell it.</span></div>
         <p class="founder-story-body">Bread Jam was built on one simple conviction: that great commercial filmmaking should be driven by craft first, and everything else second.<br><br>
         Karan and Nisha Sejwal started Bread Jam Productions in 2013 — not with investors or a family legacy, but with a genuine belief that storytelling done right changes the way people feel about a brand. Both started as spot boys. They saw every aspect of production from the ground up.<br><br>
         Over 10 years they built relationships with <strong>Maruti Suzuki, Nexa, BMW, Nestlé, Dabur, Ageas Federal with Sachin Tendulkar, Mahindra, Noise, Raymond and many others</strong> — not through pitching, but through the work. Through showing up and caring more about the brief than anyone else in the room.<br><br>
@@ -906,5 +914,6 @@ function logoFallback(img){
 </div>
 
 <script src="js/script.js"></script>
+<div class="page-veil" aria-hidden="true"></div>
 </body>
 </html>
