@@ -774,3 +774,7 @@ footer.site-footer{display:block;padding:0;border-top:0;margin-top:5rem;width:10
 .hero-slider-inner{animation-duration:60s;gap:0}
 .hero-image-block{margin-right:22px}
 @media(max-width:720px){.hero-image-block{margin-right:14px}}
+
+/* brand mark (Devanagari ब with a film-strip tail) */
+.nav-mark-img{display:block;height:52px;width:auto;flex:none}
+@media(max-width:720px){.nav-mark-img{height:44px}}
