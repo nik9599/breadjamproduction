@@ -778,3 +778,11 @@ footer.site-footer{display:block;padding:0;border-top:0;margin-top:5rem;width:10
 /* brand mark (Devanagari ब with a film-strip tail) */
 .nav-mark-img{display:block;height:52px;width:auto;flex:none}
 @media(max-width:720px){.nav-mark-img{height:44px}}
+
+/* stats intro: line up with the numbers below (same 1.5rem inset as .hs), and drop the
+   year-badge's leading rule so both meta lines start on the same edge */
+.stats-intro{padding:0 1.5rem}
+.stats-intro-meta .eyebrow,.stats-intro-meta .year-badge{margin:0}
+.stats-intro-meta{gap:.6rem}
+.stats-intro-meta .year-badge::before{display:none}
+.stats-intro-meta .year-badge{padding-left:14px}
