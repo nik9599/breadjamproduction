@@ -257,6 +257,11 @@ function fillHeroReel(){
     added = true;
   }
   track.style.marginLeft = (-setW) + 'px';
+  // one loop now slides `reps` film-sets instead of one, so stretch its duration to
+  // match: the cards keep the original pace of one film-set per 60s
+  var perSet = parseFloat(getComputedStyle(track).getPropertyValue('--reel-set-time')) || 60;
+  var half = (track.children.length / originals.length) / 2;
+  track.style.animationDuration = (perSet * half) + 's';
   return added;
 }
 
