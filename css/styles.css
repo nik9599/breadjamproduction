@@ -771,7 +771,7 @@ footer.site-footer{display:block;padding:0;border-top:0;margin-top:5rem;width:10
 /* tilted reel: a little slower (45s → 60s a loop) and more air between the cards.
    Spacing is a margin on every card (not flex gap) so the duplicated half is exactly
    50% wide and the -50% loop restarts without a jump */
-.hero-slider-inner{animation-duration:60s;gap:0}
+.hero-slider-inner{animation-duration:60s;gap:0;--reel-set-time:60}
 /* the reel starts at the left edge (JS pulls it one film-set further left and adds
    enough copies), so it never runs out on the right before the loop restarts */
 .hero-slider-rotate{justify-content:flex-start}
