@@ -125,7 +125,7 @@ footer{padding:2.5rem 0;border-top:0.5px solid var(--line);display:flex;justify-
 .c-item::after{content:'/';margin-left:2.75rem;color:rgba(26,23,18,0.16);font-style:normal}
 /* logo image is the default; .c-item-text only shows if the file at
    assets/logos/<slug>.png is missing (see logoFallback in script.js) */
-.c-item img{height:52px;width:120px;object-fit:contain}
+.c-item img{height:56px;width:150px;object-fit:contain}
 .c-item-text{display:none;font-family:var(--serif);font-size:1.05rem;color:rgba(26,23,18,0.42);font-style:italic;transition:color 0.3s}
 .c-item:hover .c-item-text{color:var(--gold-pale)}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -494,7 +494,7 @@ textarea.form-ctrl{resize:vertical;min-height:120px}
   .form-ctrl{font-size:16px}
   /* 10px uppercase labels are hard to read on a phone */
   #home .hs-l,.film-cat,.film-link,.f-role,.t-role,.ci-role,.ci-city-name,.soc-btn,.form-lbl,.oc-type{font-size:11px}
-  .c-item img{height:40px;width:96px}
+  .c-item img{height:44px;width:116px}
   .c-item{margin-right:1.75rem}
   .c-item::after{margin-left:1.75rem}
 }
@@ -814,3 +814,9 @@ footer.site-footer{display:block;padding:0;border-top:0;margin-top:5rem;width:10
   .words-section{padding:4rem 0 5rem}
   .words-band{min-height:76px;padding:1.1rem 9vw}
 }
+.f-avatar,.t-avatar{overflow:hidden}
+.f-avatar img,.t-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+/* founder card: photo on top, name and details below it */
+.founder-id--photo{padding:0 0 1.75rem;overflow:hidden}
+.founder-id--photo .f-photo{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;margin-bottom:1.5rem}
+.founder-id--photo>div{padding:0 1.5rem}
