@@ -776,7 +776,10 @@ footer.site-footer{display:block;padding:0;border-top:0;margin-top:5rem;width:10
    enough copies), so it never runs out on the right before the loop restarts */
 .hero-slider-rotate{justify-content:flex-start}
 .hero-image-block{margin-right:22px}
-@media(max-width:720px){.hero-image-block{margin-right:14px}}
+@media(max-width:720px){.hero-image-block{margin-right:14px}
+  /* phone cards are less than half as wide as desktop ones, so at the desktop timing the
+     reel crawled (~26px/s) and looked stuck; move it at about the desktop pace instead */
+  .hero-slider-inner{--reel-set-time:36}}
 
 /* brand mark (Devanagari ब with a film-strip tail) */
 .nav-mark-img{display:block;height:52px;width:auto;flex:none}
