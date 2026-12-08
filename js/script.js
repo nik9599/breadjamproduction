@@ -212,7 +212,7 @@ function initCursor(){
     if(x === -100){ x = cx; y = cy; }
     if(!running){ running = true; requestAnimationFrame(follow); }
   }, { passive: true });
-  var xlSelector = '.hero-image-block, .film-card, .grid-scale-cell';
+  var xlSelector = '.film-card, .grid-scale-cell';
   var growSelector = 'a, button, .c-item, input, textarea, select';
   document.addEventListener('mouseover', function(e){
     var xl = e.target.closest(xlSelector);
@@ -227,8 +227,47 @@ function initCursor(){
   });
 }
 
+// The tilted reel loops by sliding -50%, so it must hold an even number of copies of
+// the film set, each copy wider than what is on screen, and start left of the screen.
+// Before, it held only 2 copies and was centred: near the end of each loop its right
+// end reached the middle of the screen and the right side went blank.
+function fillHeroReel(){
+  var track = document.querySelector('.hero-slider-inner');
+  if(!track) return;
+  var all = Array.from(track.children);
+  var originals = all.filter(function(c){ return !c.hasAttribute('aria-hidden'); });
+  if(!originals.length) return;
+  var setW = originals.reduce(function(w, c){ return w + c.offsetWidth + (parseFloat(getComputedStyle(c).marginRight) || 0); }, 0);
+  if(!setW) return;
+  var reelW = track.parentElement.offsetWidth;
+  // half the track (one loop) must reach past the screen on both sides
+  var reps = Math.max(1, Math.ceil((reelW + setW) / setW));
+  var have = all.length / originals.length;
+  var added = false;
+  for(var n = have; n < reps * 2; n++){
+    originals.forEach(function(item){
+      var clone = item.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      var img = clone.querySelector('img');
+      if(img){ img.classList.remove('hero-poster-hide'); }
+      var iframe = clone.querySelector('iframe');
+      if(iframe) iframe.removeAttribute('src');
+      track.appendChild(clone);
+    });
+    added = true;
+  }
+  track.style.marginLeft = (-setW) + 'px';
+  return added;
+}
+
 function initMarquee(){
-  document.querySelectorAll('.marquee-track, .hero-slider-inner').forEach(function(track){
+  fillHeroReel();
+  var resizeT;
+  window.addEventListener('resize', function(){
+    clearTimeout(resizeT);
+    resizeT = setTimeout(function(){ if(fillHeroReel()) loadThumbs(); }, 200);
+  });
+  document.querySelectorAll('.marquee-track').forEach(function(track){
     Array.from(track.children).forEach(function(item){
       var clone = item.cloneNode(true);
       clone.setAttribute('aria-hidden', 'true');
@@ -435,6 +474,31 @@ function initCountUp(){
 
 // "fill text": quote lines fill from grey to ink once 15% in view, and reset when
 // scrolled out so they fill again next time (adko's Fill Text / Out View pair)
+// About "Words we work by": the outer ribbons start flat and spread out, then tilt to
+// 2deg and close up onto the middle one as the section scrolls up the screen
+function initWordBands(){
+  var section = document.querySelector('.words-section');
+  if(!section) return;
+  var b1 = section.querySelector('.words-band-1'), b3 = section.querySelector('.words-band-3');
+  if(prefersReducedMotion) return; // CSS already holds the finished layout
+  function measure(){
+    var r = section.getBoundingClientRect();
+    if(!r.height) return null;
+    // 0 when the section's top reaches the bottom of the screen, 1 once it is a third of the way up
+    var p = (vpH() - r.top) / (vpH() * 0.67);
+    return Math.max(0, Math.min(1, p));
+  }
+  function render(p){
+    var e = 1 - Math.pow(1 - p, 3);
+    b1.style.setProperty('--rot', (2 * e) + 'deg');
+    b3.style.setProperty('--rot', (2 * e) + 'deg');
+    b1.style.setProperty('--ty', (-40 * (1 - e)) + 'px');
+    b3.style.setProperty('--ty', (40 * (1 - e)) + 'px');
+  }
+  registerScrollUpdater(measure, render);
+  onSharedScroll();
+}
+
 function initFillText(){
   var els = document.querySelectorAll('.fill-text');
   if(!els.length) return;
@@ -720,6 +784,7 @@ document.addEventListener('DOMContentLoaded', function(){
   initHeroWordRotate();
   initCountUp();
   initFillText();
+  initWordBands();
   initTextRoll();
   initNavAutoHide();
   initSvcVideos();
