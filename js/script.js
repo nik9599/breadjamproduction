@@ -231,6 +231,17 @@ function initCursor(){
 // the film set, each copy wider than what is on screen, and start left of the screen.
 // Before, it held only 2 copies and was centred: near the end of each loop its right
 // end reached the middle of the screen and the right side went blank.
+// Several reel films are widescreen with black bars baked into the video file (Vimeo
+// still reports them as 16:9), so filling the card's height left black strips at the top
+// and bottom of the card. Zoom every reel video 1.35x past "cover" so the bars fall
+// outside the card; the poster images already use the same scale(1.35).
+var HERO_VIDEO_ZOOM = 1.35;
+function sizeHeroVideos(){
+  document.querySelectorAll('.hero-image-block').forEach(function(block){
+    sizeIframeCover(block, block.querySelector('.hero-video'), HERO_VIDEO_ZOOM);
+  });
+}
+
 function fillHeroReel(){
   var track = document.querySelector('.hero-slider-inner');
   if(!track) return;
@@ -259,6 +270,7 @@ function fillHeroReel(){
   track.style.marginLeft = (-setW) + 'px';
   // one loop now slides `reps` film-sets instead of one, so stretch its duration to
   // match: the cards keep the original pace of one film-set per 60s
+  sizeHeroVideos();
   var perSet = parseFloat(getComputedStyle(track).getPropertyValue('--reel-set-time')) || 60;
   var half = (track.children.length / originals.length) / 2;
   track.style.animationDuration = (perSet * half) + 's';
