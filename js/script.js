@@ -343,7 +343,7 @@ function initHeroReveal(){
   function easeOutCubic(t){ return 1 - Math.pow(1 - t, 3); }
 
   function measure(){
-    return { rect: wrapper.getBoundingClientRect(), viewportH: vpH(), wrapperH: wrapper.offsetHeight };
+    return { rect: wrapper.getBoundingClientRect(), viewportH: vpH(), wrapperH: wrapper.offsetHeight, scrollY: window.scrollY };
   }
 
   function render(m){
@@ -362,8 +362,16 @@ function initHeroReveal(){
     }
 
     var scrollDistance = m.wrapperH - viewportH;
-    var totalSpan = viewportH + Math.max(scrollDistance, 0);
-    var progress = Math.min(1, Math.max(0, (viewportH - rect.top) / totalSpan));
+    // Progress normally runs from "wrapper top enters at the bottom of the screen" to
+    // "wrapper finishes pinning". On phones the hero + reel are shorter than the screen,
+    // so the wrapper is already partly on screen at page load and the square started
+    // ~25% grown and rotated. Start counting from the top of the page in that case, so
+    // the full grow + spin plays as you scroll, as on desktop.
+    // (On desktop startY = docTop - viewportH, so this is the same span as before.)
+    var docTop = rect.top + m.scrollY;
+    var startY = Math.max(0, docTop - viewportH);
+    var endY = Math.max(startY + 1, docTop + Math.max(scrollDistance, 0));
+    var progress = Math.min(1, Math.max(0, (m.scrollY - startY) / (endY - startY)));
     if(progress === lastProgress) return;
     lastProgress = progress;
 
