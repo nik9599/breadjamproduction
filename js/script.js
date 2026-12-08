@@ -212,7 +212,7 @@ function initCursor(){
     if(x === -100){ x = cx; y = cy; }
     if(!running){ running = true; requestAnimationFrame(follow); }
   }, { passive: true });
-  var xlSelector = '.film-card, .grid-scale-cell';
+  var xlSelector = '.film-card';
   var growSelector = 'a, button, .c-item, input, textarea, select';
   document.addEventListener('mouseover', function(e){
     var xl = e.target.closest(xlSelector);
