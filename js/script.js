@@ -273,7 +273,8 @@ function fillHeroReel(){
   sizeHeroVideos();
   var perSet = parseFloat(getComputedStyle(track).getPropertyValue('--reel-set-time')) || 60;
   var half = (track.children.length / originals.length) / 2;
-  track.style.animationDuration = (perSet * half) + 's';
+  var slow = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 2 : 1;
+  track.style.animationDuration = (perSet * half * slow) + 's';
   return added;
 }
 
@@ -324,18 +325,24 @@ function initHeroVideos(){
     var data;
     try { data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch(err){ return; }
     if(!data || !data.event) return;
-    var block = null;
-    for(var i = 0; i < blocks.length; i++){
-      var f = blocks[i].querySelector('.hero-video');
-      if(f && f.contentWindow === e.source){ block = blocks[i]; break; }
+    // reel cards hide their poster, grid cells drop their still, once the video really plays
+    // (on iPhones in Low Power Mode or in-app browsers like WhatsApp's, autoplay is blocked
+    // and it never plays, so the image stays instead of an empty black box)
+    var frames = document.querySelectorAll('.hero-video, .grid-scale-frame');
+    var frame = null;
+    for(var i = 0; i < frames.length; i++){
+      if(frames[i].contentWindow === e.source){ frame = frames[i]; break; }
     }
-    if(!block) return;
+    if(!frame) return;
     if(data.event === 'ready'){
       ['playing', 'timeupdate'].forEach(function(ev){
         e.source.postMessage(JSON.stringify({ method: 'addEventListener', value: ev }), 'https://player.vimeo.com');
       });
     } else if(data.event === 'playing' || (data.event === 'timeupdate' && data.data && data.data.seconds > 0.15)){
-      if(block.__hidePoster) block.__hidePoster();
+      var block = frame.closest('.hero-image-block');
+      if(block && block.__hidePoster) block.__hidePoster();
+      var cell = frame.closest('.grid-scale-cell');
+      if(cell) cell.classList.add('is-playing');
     }
   });
 }
@@ -637,8 +644,9 @@ function initGridScale(){
   // of their own video and the centre stays live; ~0.2s after scrolling stops the live
   // videos fade back in. The zoom itself is unchanged.
   var CENTER = Math.floor(cells.length / 2);
+  // Every tile (centre too) gets a still image, shown until its video is playing; the
+  // outer eight also show it while scrolling (has-still)
   cells.forEach(function(cell, i){
-    if(i === CENTER) return;
     var iframe = cell.querySelector('.grid-scale-frame');
     var m = iframe && iframe.dataset.src && iframe.dataset.src.match(/video\/(\d+)/);
     if(!m) return;
@@ -650,7 +658,7 @@ function initGridScale(){
     still.src = 'https://vumbnail.com/' + m[1] + '_large.jpg';
     still.onerror = function(){ still.remove(); cell.classList.remove('has-still'); };
     cell.appendChild(still);
-    cell.classList.add('has-still');
+    if(i !== CENTER) cell.classList.add('has-still');
   });
   var moving = false, settleTimer = null;
   function setMoving(on){
