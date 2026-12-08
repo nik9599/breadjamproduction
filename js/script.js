@@ -310,12 +310,33 @@ function initHeroVideos(){
       hidden = true;
       poster.classList.add('hero-poster-hide');
     };
-    iframe.addEventListener('load', function(){
-      setTimeout(hidePoster, 1200);
-    }, {once:true});
-    // Safety net: reveal the video even if the load event never arrives
-    // (e.g. blocked by a CSP, ad blocker, or offline).
-    block.addEventListener('video-start', function(){ setTimeout(hidePoster, 4000); }, {once:true});
+    // Keep the poster until Vimeo says the video is actually playing. Hiding it a fixed
+    // time after the iframe loaded showed Vimeo's frozen first frame while it was still
+    // buffering, so on first load the card looked like a paused video for a second.
+    block.__hidePoster = hidePoster;
+    // Safety net: reveal the video even if Vimeo never reports playing
+    // (e.g. its messages are blocked by an ad blocker).
+    block.addEventListener('video-start', function(){ setTimeout(hidePoster, 8000); }, {once:true});
+  });
+
+  window.addEventListener('message', function(e){
+    if(e.origin !== 'https://player.vimeo.com') return;
+    var data;
+    try { data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch(err){ return; }
+    if(!data || !data.event) return;
+    var block = null;
+    for(var i = 0; i < blocks.length; i++){
+      var f = blocks[i].querySelector('.hero-video');
+      if(f && f.contentWindow === e.source){ block = blocks[i]; break; }
+    }
+    if(!block) return;
+    if(data.event === 'ready'){
+      ['playing', 'timeupdate'].forEach(function(ev){
+        e.source.postMessage(JSON.stringify({ method: 'addEventListener', value: ev }), 'https://player.vimeo.com');
+      });
+    } else if(data.event === 'playing' || (data.event === 'timeupdate' && data.data && data.data.seconds > 0.15)){
+      if(block.__hidePoster) block.__hidePoster();
+    }
   });
 }
 
@@ -692,10 +713,40 @@ function initVideoVisibility(){
   document.querySelectorAll('.grid-scale-cell').forEach(function(c){ targets.push({box:c, iframe:c.querySelector('.grid-scale-frame'), margin:'600px'}); });
   targets = targets.filter(function(t){ return t.iframe && t.iframe.dataset.src; });
 
-  function load(t){
+  // Starting a Vimeo player is heavy. On page load about 7 reel cards are near the screen
+  // at once, and booting all their players together froze the reel for ~half a second.
+  // Queue them instead: one player starts every LOAD_GAP ms, the cards nearest the
+  // middle of the screen first, and the first only once the page itself has loaded.
+  // The poster image stays on each card until its video is playing, so nothing looks empty.
+  var LOAD_GAP = 450;
+  var queue = [], pumping = false, pageReady = document.readyState === 'complete';
+  function distToCentre(t){
+    var r = t.box.getBoundingClientRect();
+    return Math.abs(r.left + r.width / 2 - vpW() / 2) + Math.abs(r.top + r.height / 2 - vpH() / 2);
+  }
+  function startOne(t){
     if(t.iframe.src) return;
     t.iframe.src = t.iframe.dataset.src;
     t.box.dispatchEvent(new Event('video-start'));
+  }
+  function pump(){
+    if(!pageReady || pumping) return;
+    queue = queue.filter(function(t){ return !t.iframe.src; });
+    if(!queue.length) return;
+    queue.sort(function(a, b){ return distToCentre(a) - distToCentre(b); });
+    pumping = true;
+    startOne(queue.shift());
+    setTimeout(function(){ pumping = false; pump(); }, LOAD_GAP);
+  }
+  function load(t){
+    if(t.iframe.src || queue.indexOf(t) !== -1) return;
+    queue.push(t);
+    pump();
+  }
+  function ready(){ if(pageReady) return; pageReady = true; pump(); }
+  if(!pageReady){
+    window.addEventListener('load', function(){ setTimeout(ready, 300); }, {once:true});
+    setTimeout(ready, 2500); // don't wait forever on a slow image
   }
   if(!('IntersectionObserver' in window)){ targets.forEach(load); return; }
 
