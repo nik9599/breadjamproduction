@@ -575,16 +575,28 @@ function initTextRoll(){
   });
 }
 
-function sizeIframeCover(container, iframe, buffer){
+// data-bars="top bottom" on an iframe = black letterbox bars baked into that video, as a
+// fraction of the 16:9 frame's height. The picture inside the bars is what has to cover the
+// box, otherwise tall boxes (the grid on phones) show the bars above and below the video.
+// Extra elements (the grid's still image) get the same size and offset.
+function sizeIframeCover(container, iframe, buffer, extras){
   if(!iframe) return;
   var VIDEO_ASPECT = 16 / 9;
   var w = container.clientWidth, h = container.clientHeight;
   if(!w || !h) return;
+  var bars = (iframe.dataset.bars || '').split(' ').map(parseFloat);
+  var top = bars[0] || 0, bottom = bars[1] || 0;
+  var visible = 1 - top - bottom;
   var iw, ih;
-  if(w / h > VIDEO_ASPECT){ iw = w * buffer; ih = iw / VIDEO_ASPECT; }
-  else { ih = h * buffer; iw = ih * VIDEO_ASPECT; }
-  iframe.style.width = iw + 'px';
-  iframe.style.height = ih + 'px';
+  if(w / h > VIDEO_ASPECT * visible){ iw = w * buffer; ih = iw / VIDEO_ASPECT; }
+  else { ih = h * buffer / visible; iw = ih * VIDEO_ASPECT; }
+  var shift = -(top - bottom) / 2 * ih;
+  [iframe].concat(extras || []).forEach(function(el){
+    if(!el) return;
+    el.style.width = iw + 'px';
+    el.style.height = ih + 'px';
+    el.style.marginTop = shift + 'px';
+  });
 }
 
 function initSvcVideos(){
@@ -632,10 +644,9 @@ function initGridScale(){
 
   function sizeCells(){
     cells.forEach(function(cell){
-      sizeIframeCover(cell, cell.querySelector('.grid-scale-frame'), 1.1);
+      sizeIframeCover(cell, cell.querySelector('.grid-scale-frame'), 1.1, [cell.querySelector('.grid-scale-still')]);
     });
   }
-  sizeCells();
   window.addEventListener('resize', sizeCells, { passive: true });
 
   // Moving many live video embeds at once is what made this section stutter: scaling all
@@ -660,6 +671,7 @@ function initGridScale(){
     cell.appendChild(still);
     if(i !== CENTER) cell.classList.add('has-still');
   });
+  sizeCells();
   var moving = false, settleTimer = null;
   function setMoving(on){
     if(on === moving) return;
