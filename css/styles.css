@@ -113,7 +113,7 @@ footer{padding:2.5rem 0;border-top:0.5px solid var(--line);display:flex;justify-
 .grid-scale-cell{position:relative;overflow:hidden;background:#000}
 .grid-scale-frame{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
 /* still frame shown over the outer tiles while scrolling (see initGridScale) */
-.grid-scale-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1);z-index:1;opacity:1;pointer-events:none;transition:opacity .35s ease}
+.grid-scale-still{position:absolute;top:50%;left:50%;width:110%;height:110%;object-fit:cover;transform:translate(-50%,-50%);z-index:1;opacity:1;pointer-events:none;transition:opacity .35s ease}
 .grid-scale-cell.is-playing .grid-scale-still{opacity:0}
 .grid-scale-grid.is-moving .has-still .grid-scale-still{opacity:1;transition:none}
 .grid-scale-grid.is-moving .has-still .grid-scale-frame{visibility:hidden}
